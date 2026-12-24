@@ -3,291 +3,1133 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orges Gurakuqi — AI & Software Engineering Portfolio</title>
-  <meta name="description" content="B.Sc. Artificial Intelligence student at FAU Erlangen-Nürnberg. C++17, Python, PyTorch, Biomedical AI, and Full-Stack Web Engineering." />
+  <title>Orges Gurakuqi — AI &amp; Systems Engineering</title>
+  <meta name="description" content="Orges Gurakuqi — B.Sc. Artificial Intelligence at FAU Erlangen-Nürnberg. Biomedical AI, local multimodal agents, C++17 systems, and full-stack software engineering." />
+  <meta property="og:title" content="Orges Gurakuqi — AI & Systems Engineering" />
+  <meta property="og:description" content="B.Sc. Artificial Intelligence student at FAU Erlangen-Nürnberg building biomedical deep learning, local AI assistants, and C++17 systems." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%2310e88a' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%2310e88a'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #050506;
-      --surface: #0c0d10;
-      --surface-2: #14151a;
-      --border: rgba(255, 255, 255, 0.085);
-      --border-hover: rgba(255, 255, 255, 0.22);
-      --text: #f4f4f6;
-      --muted: #8a8d98;
-      --accent: #00ff85;
-      --accent-soft: rgba(0, 255, 133, 0.1);
+      --bg: #080809;
+      --bg-elev: #0e0e11;
+      --surface: #121216;
+      --surface-hover: #17171c;
+      --border: rgba(244, 242, 236, 0.085);
+      --border-strong: rgba(244, 242, 236, 0.18);
+      --text: #f4f2ec;
+      --text-secondary: #b6b3aa;
+      --muted: #949188;
+      --emerald: #10e88a;
+      --emerald-dim: rgba(16, 232, 138, 0.11);
+      --amber: #f5a524;
+      --amber-dim: rgba(245, 165, 36, 0.12);
+      --sapphire: #5ea0ff;
+      --sapphire-dim: rgba(94, 160, 255, 0.12);
+      --display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
+
     body {
       font-family: var(--sans);
-      background:
-        radial-gradient(750px 400px at 15% -5%, rgba(0, 255, 133, 0.06), transparent 60%),
-        radial-gradient(650px 380px at 85% 5%, rgba(255, 255, 255, 0.03), transparent 60%),
-        var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle architectural dot grid & ambient top wash */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        radial-gradient(900px 500px at 14% -8%, rgba(16, 232, 138, 0.055), transparent 62%),
+        radial-gradient(760px 440px at 88% 6%, rgba(245, 165, 36, 0.035), transparent 60%),
+        radial-gradient(rgba(244, 242, 236, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+      pointer-events: none;
     }
 
     a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 
-    /* Nav */
-    nav {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(5, 5, 6, 0.82);
-      backdrop-filter: blur(14px);
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(8, 8, 9, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1080px; margin: 0 auto; padding: 14px 24px;
-      display: flex; justify-content: space-between; align-items: center;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 15px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
-    .logo { font-family: var(--mono); font-weight: 600; font-size: 0.92rem; letter-spacing: 0.02em; }
-    .logo span { color: var(--accent); }
-    .nav-links { display: flex; gap: 22px; font-size: 0.85rem; color: var(--muted); }
-    .nav-links a:hover { color: var(--text); }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .brand-mark {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px rgba(16, 232, 138, 0.6);
+    }
+    .brand span { color: var(--muted); font-weight: 400; }
 
-    main { max-width: 1080px; margin: 0 auto; padding: 64px 24px 96px; display: flex; flex-direction: column; gap: 84px; }
+    .nav-meta {
+      display: none;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+    @media (min-width: 860px) { .nav-meta { display: inline-flex; align-items: center; gap: 8px; } }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background: var(--emerald);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s var(--ease);
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+    /* Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 72px 28px 112px;
+      display: flex;
+      flex-direction: column;
+      gap: 96px;
+    }
+    section[id] { scroll-margin-top: 88px; }
+
+    /* Calm Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
     /* Hero */
-    .hero { display: flex; flex-direction: column; gap: 20px; padding-top: 12px; }
-    .status-badge {
-      display: inline-flex; align-items: center; gap: 8px; width: fit-content;
-      font-family: var(--mono); font-size: 0.75rem; color: var(--accent);
-      background: var(--accent-soft); border: 1px solid rgba(0, 255, 133, 0.25);
-      padding: 6px 12px; border-radius: 999px;
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding-top: 12px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--emerald);
+      background: var(--emerald-dim);
+      border: 1px solid rgba(16, 232, 138, 0.24);
+      padding: 6px 13px;
+      border-radius: 999px;
     }
     .status-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-      animation: pulse 2s infinite ease-in-out;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: breathe 3s ease-in-out infinite;
     }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    @keyframes breathe {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.9); }
+    }
+
+    .hero-coords {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 5.2vw, 3.6rem);
-      font-weight: 800; letter-spacing: -0.03em; line-height: 1.08;
+      font-family: var(--display);
+      font-size: clamp(2.55rem, 6vw, 4.45rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.04;
+      max-width: 900px;
     }
-    .hero h1 .muted { color: var(--muted); font-weight: 700; }
-    .hero p { max-width: 660px; font-size: 1.04rem; color: #b4b7c2; }
+    .hero h1 .serif-accent {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: #d8d4c8;
+      letter-spacing: -0.01em;
+    }
+    .hero-lead {
+      max-width: 660px;
+      font-size: 1.06rem;
+      color: var(--text-secondary);
+      line-height: 1.68;
+    }
+    .hero-lead strong { color: var(--text); font-weight: 600; }
 
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 11px;
+      margin-top: 4px;
+    }
     .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 18px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease);
     }
-    .btn:hover { border-color: var(--border-hover); transform: translateY(-2px); background: var(--surface-2); }
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
     .btn.primary {
-      background: var(--accent); color: #050506; border-color: var(--accent);
-      box-shadow: 0 0 24px rgba(0, 255, 133, 0.2);
+      background: var(--text);
+      color: #080809;
+      border-color: var(--text);
+      font-weight: 600;
     }
-    .btn.primary:hover { background: #26ff98; }
+    .btn.primary:hover {
+      background: #ffffff;
+      border-color: #ffffff;
+    }
+    .btn.accent {
+      background: var(--emerald);
+      color: #050a07;
+      border-color: var(--emerald);
+      font-weight: 600;
+    }
+    .btn.accent:hover {
+      background: #2ef59d;
+    }
+    .btn .mono-tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      opacity: 0.72;
+    }
+
+    /* Telemetry / Metrics Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(14, 14, 17, 0.72);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    @media (max-width: 820px) { .metrics-strip { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .metrics-strip { grid-template-columns: 1fr; } }
+
+    .metric-cell {
+      padding: 20px 22px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .metric-cell:last-child { border-right: none; }
+    @media (max-width: 820px) {
+      .metric-cell:nth-child(2n) { border-right: none; }
+      .metric-cell:nth-child(1), .metric-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
+    }
+    @media (max-width: 480px) {
+      .metric-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .metric-cell:last-child { border-bottom: none; }
+    }
+    .metric-val {
+      font-family: var(--display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .metric-val span { color: var(--emerald); }
+    .metric-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
 
     /* Section Header */
-    .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
-    .sec-head h2 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
-    .sec-head span { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
-
-    /* Projects Grid */
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
-      transition: all 0.22s ease; position: relative; overflow: hidden;
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
     }
-    .card:hover { border-color: var(--border-hover); transform: translateY(-3px); background: #101116; }
-    .card.featured { border-color: rgba(0, 255, 133, 0.24); }
-    .card.featured:hover { border-color: rgba(0, 255, 133, 0.55); box-shadow: 0 12px 36px rgba(0, 255, 133, 0.06); }
-
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .card-tag {
-      font-family: var(--mono); font-size: 0.7rem; padding: 3px 8px; border-radius: 6px;
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    .section-kicker {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
-    .card.featured .card-tag { color: var(--accent); border-color: rgba(0, 255, 133, 0.28); background: var(--accent-soft); }
-    .card-link { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); transition: color 0.15s; }
-    .card:hover .card-link { color: var(--text); }
+    .section-head h2 {
+      font-family: var(--display);
+      font-size: clamp(1.6rem, 3vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
 
-    .card h3 { font-size: 1.15rem; font-weight: 700; margin-top: 10px; letter-spacing: -0.01em; }
-    .card p { font-size: 0.88rem; color: #a7aab6; margin-top: 8px; }
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-btn {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--border); }
+    .filter-btn.active {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border-strong);
+    }
 
-    .highlights { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
-    .highlights li { font-size: 0.82rem; color: #c7cad4; padding-left: 14px; position: relative; }
-    .highlights li::before { content: "›"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+    /* Projects Bento Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
 
-    .tech-row { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .project-card {
+      grid-column: span 6;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: border-color 0.25s ease, transform 0.3s var(--ease), opacity 0.25s ease;
+      --mx: 50%;
+      --my: 50%;
+    }
+    .project-card.span-12 { grid-column: span 12; }
+    @media (max-width: 880px) {
+      .project-card { grid-column: span 12; }
+    }
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(460px circle at var(--mx) var(--my), rgba(244, 242, 236, 0.04), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .project-card:hover::before { opacity: 1; }
+    .project-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .project-card.hidden { display: none; }
+
+    /* Interactive Preview Stage inside Cards */
+    .preview-stage {
+      position: relative;
+      background: #070709;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .preview-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      border-bottom: 1px solid rgba(244, 242, 236, 0.06);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .preview-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .seg-btn {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      transition: all 0.2s ease;
+    }
+    .seg-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .seg-btn.active-emerald {
+      color: var(--emerald);
+      background: var(--emerald-dim);
+      border-color: rgba(16, 232, 138, 0.35);
+    }
+    .seg-btn.active-amber {
+      color: var(--amber);
+      background: var(--amber-dim);
+      border-color: rgba(245, 165, 36, 0.35);
+    }
+    .seg-btn.active-sapphire {
+      color: var(--sapphire);
+      background: var(--sapphire-dim);
+      border-color: rgba(94, 160, 255, 0.35);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 215px;
+    }
+    .span-12 .canvas-wrap { height: 230px; }
+    .canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .canvas-overlay-stat {
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      display: flex;
+      gap: 14px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: rgba(8, 8, 10, 0.82);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+    }
+    .canvas-overlay-stat strong { color: var(--emerald); font-weight: 600; transition: color 0.25s ease; }
+    .canvas-overlay-stat strong.amber { color: var(--amber); }
+    .canvas-overlay-stat strong.sapphire { color: var(--sapphire); }
+
+    /* Chess Mini-Board Preview */
+    .chess-stage {
+      height: 215px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: radial-gradient(320px 180px at 75% 50%, rgba(244, 242, 236, 0.04), transparent 70%), #070709;
+    }
+    .chess-board {
+      display: grid;
+      grid-template-columns: repeat(8, 22px);
+      grid-template-rows: repeat(8, 22px);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .sq {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1;
+      user-select: none;
+      transition: background-color 0.25s ease;
+    }
+    .sq.light { background: #23242b; }
+    .sq.dark { background: #121318; }
+    .sq.hl { background: rgba(16, 232, 138, 0.24); }
+    .chess-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .eval-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+    .eval-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: #1b1c22;
+      overflow: hidden;
+    }
+    .eval-fill {
+      height: 100%;
+      width: 68%;
+      background: var(--emerald);
+      border-radius: 999px;
+      transition: width 0.5s var(--ease);
+    }
+    .pv-line {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .pv-line code { color: var(--text); }
+
+    /* REST API Preview */
+    .api-stage {
+      height: 215px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 9px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      background: #070709;
+    }
+    .api-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(244, 242, 236, 0.06);
+    }
+    .method {
+      display: inline-block;
+      min-width: 48px;
+      font-weight: 600;
+      font-size: 0.68rem;
+    }
+    .m-get { color: var(--emerald); }
+    .m-post { color: var(--sapphire); }
+    .m-put { color: var(--amber); }
+    .m-del { color: #f87171; }
+    .api-status { color: var(--muted); font-size: 0.68rem; }
+
+    /* Card Body */
+    .card-body {
+      padding: 24px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      flex: 1;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .tag.emerald {
+      color: var(--emerald);
+      background: var(--emerald-dim);
+      border-color: rgba(16, 232, 138, 0.25);
+    }
+    .tag.amber {
+      color: var(--amber);
+      background: var(--amber-dim);
+      border-color: rgba(245, 165, 36, 0.25);
+    }
+
+    .card-ext {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+    .card-ext:hover { color: var(--text); }
+
+    .card-body h3 {
+      font-family: var(--display);
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .card-body p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+    .highlights {
+      list-style: none;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .highlights li {
+      font-size: 0.83rem;
+      color: #c9c6be;
+      padding-left: 15px;
+      position: relative;
+    }
+    .highlights li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+    .amber-list li::before { color: var(--amber); }
+
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
     .tech {
-      font-family: var(--mono); font-size: 0.7rem; color: #b8bcc8;
-      background: var(--surface-2); padding: 4px 8px; border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid rgba(244, 242, 236, 0.06);
+      padding: 4px 8px;
+      border-radius: 6px;
     }
 
-    /* Skills & Background */
-    .two-col { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
-    @media (max-width: 780px) { .two-col { grid-template-columns: 1fr; } }
-    .box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
-    .box h3 { font-size: 1rem; font-weight: 700; margin-bottom: 14px; }
-    .skill-group { margin-bottom: 14px; }
+    /* Two-column Skills & Background */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+    }
+    .panel h3 {
+      font-family: var(--display);
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .skill-group { margin-bottom: 18px; }
     .skill-group:last-child { margin-bottom: 0; }
-    .skill-label { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+    .skill-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 9px;
+    }
     .pill-list { display: flex; flex-wrap: wrap; gap: 7px; }
     .skill-pill {
-      font-family: var(--mono); font-size: 0.76rem; color: #e4e4e7;
-      background: var(--surface-2); border: 1px solid var(--border);
-      padding: 5px 10px; border-radius: 7px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 8px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .skill-pill:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
     }
 
-    .timeline { display: flex; flex-direction: column; gap: 16px; }
-    .tl-item { border-left: 2px solid var(--border); padding-left: 14px; }
-    .tl-item.active { border-left-color: var(--accent); }
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; gap: 20px; }
+    .tl-item {
+      position: relative;
+      padding-left: 18px;
+      border-left: 1px solid var(--border-strong);
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -4px;
+      top: 5px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .tl-item.active { border-left-color: var(--emerald); }
+    .tl-item.active::before {
+      background: var(--emerald);
+      box-shadow: 0 0 10px rgba(16, 232, 138, 0.55);
+    }
     .tl-date { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
-    .tl-title { font-size: 0.92rem; font-weight: 600; margin-top: 2px; }
-    .tl-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .tl-title { font-weight: 600; font-size: 0.96rem; margin-top: 3px; }
+    .tl-sub { font-size: 0.84rem; color: var(--text-secondary); margin-top: 2px; }
 
-    /* Footer / Contact */
-    .contact-box {
-      background: linear-gradient(145deg, rgba(0, 255, 133, 0.06), var(--surface) 55%);
-      border: 1px solid rgba(0, 255, 133, 0.22);
-      border-radius: 18px; padding: 32px 28px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+    /* Contact Section */
+    .contact-panel {
+      background: linear-gradient(135deg, rgba(16, 232, 138, 0.055), rgba(14, 14, 17, 0.95) 58%);
+      border: 1px solid rgba(16, 232, 138, 0.2);
+      border-radius: 20px;
+      padding: 36px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
     }
-    .contact-box h2 { font-size: 1.4rem; font-weight: 700; }
-    .contact-box p { font-size: 0.9rem; color: #a7aab6; margin-top: 4px; max-width: 520px; }
+    .contact-panel h2 {
+      font-family: var(--display);
+      font-size: clamp(1.5rem, 3vw, 1.95rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .contact-panel p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      max-width: 540px;
+    }
 
-    footer { text-align: center; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); padding: 24px; border-top: 1px solid var(--border); }
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 28px 42px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Subtle Copy Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: #080809;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease);
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
-  <nav>
+  <header>
     <div class="nav-inner">
-      <a class="logo" href="#">orges<span>.dev</span></a>
-      <div class="nav-links">
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+      <a class="brand" href="#">
+        <span class="brand-mark"></span>
+        orges<span>.dev</span>
+      </a>
+      <div class="nav-meta">
+        <span>ERLANGEN, DE</span>
+        <span>·</span>
+        <span id="local-clock">--:-- CET</span>
       </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
   <main>
-    <section class="hero">
-      <div class="status-badge">
-        <span class="status-dot"></span>
-        Available as Werkstudent from 04/2027 · Erlangen, Germany
+    <!-- Hero -->
+    <section class="hero reveal visible">
+      <div class="hero-top">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          Open for Werkstudent / HiWi · 04/2027 · Erlangen-Nürnberg
+        </div>
+        <div class="hero-coords">49.5897° N, 11.0078° E · FAU Dept. AIBE</div>
       </div>
+
       <h1>
-        Orges Gurakuqi<br />
-        <span class="muted">AI & Systems Engineering.</span>
+        Orges Gurakuqi.<br />
+        <span class="serif-accent">AI &amp; Systems</span> Engineering.
       </h1>
-      <p>
-        B.Sc. Artificial Intelligence student at <strong>FAU Erlangen-Nürnberg</strong> (Department AIBE).
-        I build tested, end-to-end software in <strong>C++17, Python, PyTorch, and JavaScript</strong>—from
-        a perft-verified chess engine to clinical ECG deep learning and full-stack web apps.
+
+      <p class="hero-lead">
+        B.Sc. Artificial Intelligence student at <strong>FAU Erlangen-Nürnberg</strong>.
+        I design and build tested, end-to-end software in <strong>Python, PyTorch, C++17, and JavaScript</strong>—from
+        clinical ECG deep learning and local voice-vision AI agents to perft-verified game-tree search.
       </p>
-      <div class="hero-actions">
-        <a class="btn primary" href="#projects">View Projects</a>
-        <a class="btn" href="https://github.com/Dragonboii07" target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a class="btn" href="https://linkedin.com/in/orges-gurakuqi-42b0ab177" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        <a class="btn" href="mailto:orgesgurakuqi@gmail.com">Email Me</a>
+
+      <div class="actions">
+        <a class="btn primary" href="#projects">Explore Work ↓</a>
+        <a class="btn" href="https://github.com/Dragonboii07" target="_blank" rel="noreferrer">GitHub <span class="mono-tag">↗</span></a>
+        <a class="btn" href="https://linkedin.com/in/orges-gurakuqi-42b0ab177" target="_blank" rel="noreferrer">LinkedIn <span class="mono-tag">↗</span></a>
+        <button class="btn" type="button" id="copy-email-hero">Copy Email <span class="mono-tag">⌘</span></button>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-cell">
+          <div class="metric-val">91.9<span>%</span></div>
+          <div class="metric-label">MIT-BIH Inter-Patient Acc</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val">~1.05<span>s</span></div>
+          <div class="metric-label">Local Qwen 3.5 9B Latency</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val">~15<span>M</span></div>
+          <div class="metric-label">C++ Perft Nodes Verified</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val">EN · DE · SQ</div>
+          <div class="metric-label">C1 IELTS · B2 DSD II · Native</div>
+        </div>
       </div>
     </section>
 
-    <section id="projects">
-      <div class="sec-head">
-        <h2>Selected Projects</h2>
-        <span>github.com/Dragonboii07</span>
+    <!-- Selected Projects -->
+    <section id="projects" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">01 / Selected Works</div>
+          <h2>Interactive Project Showcase</h2>
+        </div>
+        <div class="filters" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All (4)</button>
+          <button class="filter-btn" data-filter="ai">AI &amp; ML</button>
+          <button class="filter-btn" data-filter="systems">Systems</button>
+          <button class="filter-btn" data-filter="web">Full-Stack</button>
+        </div>
       </div>
+
       <div class="projects-grid">
-        <a class="card featured" href="https://github.com/Dragonboii07/ecg-arrhythmia-ai" target="_blank" rel="noreferrer">
-          <div>
-            <div class="card-top">
-              <span class="card-tag">BIOMEDICAL AI · FEATURED</span>
-              <span class="card-link">GitHub ↗</span>
+        <!-- Project 1: ECG Arrhythmia AI (Full-width Featured) -->
+        <article class="project-card span-12" data-category="ai">
+          <div class="preview-stage">
+            <div class="preview-topbar">
+              <span>LEAD II TELEMETRY · 1D-RESNET + GRAD-CAM</span>
+              <div class="preview-controls">
+                <button class="seg-btn active-emerald" type="button" data-ecg-mode="nsr">Normal Sinus</button>
+                <button class="seg-btn" type="button" data-ecg-mode="pvc">PVC Arrhythmia</button>
+              </div>
             </div>
-            <h3>ECG Arrhythmia AI & Telemetry Monitor</h3>
-            <p>
-              End-to-end biosignal processing, PyTorch 1D-ResNet arrhythmia classifier, and real-time Grad-CAM clinical oscilloscope dashboard.
-            </p>
-            <ul class="highlights">
-              <li>Pan-Tompkins R-peak detection, Butterworth/notch DSP &amp; time-domain HRV</li>
-              <li>Strict 44-patient MIT-BIH DS1/DS2 split: 91.9% acc &amp; 91.9% PVC recall</li>
-              <li>1D Grad-CAM explainability, FastAPI, Docker &amp; automated pytest CI</li>
-            </ul>
+            <div class="canvas-wrap">
+              <canvas id="ecg-canvas" aria-label="Interactive ECG oscilloscope preview"></canvas>
+              <div class="canvas-overlay-stat">
+                <span>HR <strong id="ecg-bpm">72 BPM</strong></span>
+                <span>CLASS <strong id="ecg-class">N · 98.4%</strong></span>
+                <span>GRAD-CAM <strong id="ecg-cam">QRS FOCUS</strong></span>
+              </div>
+            </div>
           </div>
-          <div class="tech-row">
-            <span class="tech">Python</span>
-            <span class="tech">PyTorch</span>
-            <span class="tech">SciPy</span>
-            <span class="tech">FastAPI</span>
-            <span class="tech">Docker</span>
-          </div>
-        </a>
 
-        <a class="card" href="https://github.com/Dragonboii07/Orges-Gurakuqi-Cpp-Chess" target="_blank" rel="noreferrer">
-          <div>
-            <div class="card-top">
-              <span class="card-tag">SYSTEMS &amp; SEARCH</span>
-              <span class="card-link">GitHub ↗</span>
+          <div class="card-body">
+            <div>
+              <div class="card-meta">
+                <span class="tag emerald">BIOMEDICAL AI · FEATURED</span>
+                <a class="card-ext" href="https://github.com/Dragonboii07/ecg-arrhythmia-ai" target="_blank" rel="noreferrer">github.com/Dragonboii07/ecg-arrhythmia-ai ↗</a>
+              </div>
+              <h3>ECG Arrhythmia AI &amp; Clinical Telemetry Monitor</h3>
+              <p>
+                End-to-end biosignal DSP pipeline, PyTorch 1D-ResNet + RR-interval arrhythmia classifier, and real-time 1D Grad-CAM oscilloscope web dashboard built for transparent clinical interpretability.
+              </p>
+              <ul class="highlights">
+                <li>Pan-Tompkins R-peak detection, Butterworth bandpass/notch filtering &amp; time-domain HRV</li>
+                <li>Strict 44-patient MIT-BIH DS1/DS2 inter-patient split achieving 91.9% accuracy &amp; 91.9% PVC recall</li>
+                <li>Containerized FastAPI inference service with Docker &amp; automated pytest CI pipeline</li>
+              </ul>
             </div>
-            <h3>C++17 Chess Engine</h3>
-            <p>
-              From-scratch chess engine implementing full rules, fast legal move generation, and adversarial game-tree search.
-            </p>
-            <ul class="highlights">
-              <li>Move generation verified by perft tests across ~15 million positions</li>
-              <li>Alpha-beta pruning with iterative deepening &amp; quiescence search</li>
-              <li>Clean CMake build pipeline and automated test suite</li>
-            </ul>
+            <div class="card-footer">
+              <div class="tech-row">
+                <span class="tech">Python</span>
+                <span class="tech">PyTorch</span>
+                <span class="tech">SciPy</span>
+                <span class="tech">1D Grad-CAM</span>
+                <span class="tech">FastAPI</span>
+                <span class="tech">Docker</span>
+              </div>
+              <a class="btn" href="https://github.com/Dragonboii07/ecg-arrhythmia-ai" target="_blank" rel="noreferrer">View Repository ↗</a>
+            </div>
           </div>
-          <div class="tech-row">
-            <span class="tech">C++17</span>
-            <span class="tech">CMake</span>
-            <span class="tech">Algorithms</span>
-            <span class="tech">Perft</span>
-          </div>
-        </a>
+        </article>
 
-        <a class="card" href="https://github.com/Dragonboii07/Orges-Gurakuqi-Javascript" target="_blank" rel="noreferrer">
-          <div>
-            <div class="card-top">
-              <span class="card-tag">FULL-STACK WEB</span>
-              <span class="card-link">GitHub ↗</span>
+        <!-- Project 2: DRACO Local AI -->
+        <article class="project-card" data-category="ai">
+          <div class="preview-stage">
+            <div class="preview-topbar">
+              <span>DRACO · FIBONACCI PARTICLE CORE</span>
+              <div class="preview-controls">
+                <button class="seg-btn active-amber" type="button" data-draco-mode="companion">Companion</button>
+                <button class="seg-btn" type="button" data-draco-mode="tutor">Study Tutor</button>
+              </div>
             </div>
-            <h3>Persons Management Web App</h3>
-            <p>
-              RESTful web application backed by SQL Server with strict server-side validation and automated API testing.
-            </p>
-            <ul class="highlights">
-              <li>Parameterized SQL queries preventing injection vulnerabilities</li>
-              <li>Clean REST API architecture with Bootstrap frontend</li>
-              <li>End-to-end automated API test coverage</li>
-            </ul>
+            <div class="canvas-wrap">
+              <canvas id="draco-canvas" aria-label="Interactive DRACO 3D particle sphere preview"></canvas>
+              <div class="canvas-overlay-stat" id="draco-stats">
+                <span>LLM <strong class="amber">QWEN 3.5 9B</strong></span>
+                <span>DOCS <strong class="amber">118 FAU PDFs</strong></span>
+              </div>
+            </div>
           </div>
-          <div class="tech-row">
-            <span class="tech">Node.js</span>
-            <span class="tech">Express</span>
-            <span class="tech">SQL Server</span>
-            <span class="tech">JavaScript</span>
+
+          <div class="card-body">
+            <div>
+              <div class="card-meta">
+                <span class="tag amber">LOCAL VOICE &amp; VISION AI · IN PROGRESS</span>
+                <span class="card-ext">Publishing Soon</span>
+              </div>
+              <h3>DRACO — Local Voice, Vision &amp; FAU Study Tutor</h3>
+              <p>
+                Fully local Windows desktop AI assistant running on an RTX 4060 with real-time voice conversation, adaptive mic noise-floor VAD, screen-aware vision, and local study-document RAG.
+              </p>
+              <ul class="highlights amber-list">
+                <li>Sentence-level streaming with Ollama Qwen 3.5 9B (~1.05s first-response latency)</li>
+                <li>Faster-Whisper + Silero VAD backend with neural TTS &amp; transparent Tkinter screen overlay</li>
+                <li>Recursive PDF/Markdown indexing across 118+ FAU semester materials with page citations</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="tech-row">
+                <span class="tech">Python</span>
+                <span class="tech">FastAPI</span>
+                <span class="tech">WebSockets</span>
+                <span class="tech">Ollama</span>
+                <span class="tech">Faster-Whisper</span>
+              </div>
+            </div>
           </div>
-        </a>
+        </article>
+
+        <!-- Project 3: C++17 Chess Engine -->
+        <article class="project-card" data-category="systems">
+          <div class="preview-stage">
+            <div class="preview-topbar">
+              <span>ALPHA-BETA SEARCH · PERFT VERIFIED</span>
+              <div class="preview-controls">
+                <button class="seg-btn active-emerald" type="button" id="chess-step-btn">Step PV Move →</button>
+              </div>
+            </div>
+            <div class="chess-stage">
+              <div class="chess-board" id="chess-board" aria-label="Interactive chess engine position preview"></div>
+              <div class="chess-info">
+                <div class="eval-bar-wrap">
+                  <span id="chess-eval">+1.8</span>
+                  <div class="eval-track"><div class="eval-fill" id="chess-eval-bar"></div></div>
+                </div>
+                <div class="pv-line">
+                  <div>DEPTH <code id="chess-depth">9 ply</code></div>
+                  <div>NODES <code id="chess-nodes">14.8M perft</code></div>
+                  <div>LINE <code id="chess-pv">1. Nf3 d5 2. c4</code></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div>
+              <div class="card-meta">
+                <span class="tag">SYSTEMS &amp; SEARCH</span>
+                <a class="card-ext" href="https://github.com/Dragonboii07/Orges-Gurakuqi-Cpp-Chess" target="_blank" rel="noreferrer">GitHub ↗</a>
+              </div>
+              <h3>C++17 Chess Engine</h3>
+              <p>
+                From-scratch chess engine implementing full FIDE rules, fast legal move generation, and adversarial game-tree search with clean CMake architecture.
+              </p>
+              <ul class="highlights">
+                <li>Move generator verified by perft tests across ~15 million leaf positions</li>
+                <li>Alpha-beta pruning with iterative deepening &amp; quiescence search</li>
+                <li>Modern C++17 codebase with CMake build pipeline and automated test suite</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <div class="tech-row">
+                <span class="tech">C++17</span>
+                <span class="tech">CMake</span>
+                <span class="tech">Alpha-Beta</span>
+                <span class="tech">Perft</span>
+              </div>
+              <a class="btn" href="https://github.com/Dragonboii07/Orges-Gurakuqi-Cpp-Chess" target="_blank" rel="noreferrer">Code ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: Full-Stack Persons Management -->
+        <article class="project-card span-12" data-category="web">
+          <div class="preview-stage">
+            <div class="preview-topbar">
+              <span>REST API ARCHITECTURE · PARAMETERIZED SQL SERVER</span>
+              <span>AUTOMATED API TEST SUITE</span>
+            </div>
+            <div class="api-stage">
+              <div class="api-row">
+                <span><span class="method m-get">GET</span> /api/persons</span>
+                <span class="api-status">200 OK · JSON · Parameterized Query</span>
+              </div>
+              <div class="api-row">
+                <span><span class="method m-post">POST</span> /api/persons</span>
+                <span class="api-status">201 Created · Server-Side Validation</span>
+              </div>
+              <div class="api-row">
+                <span><span class="method m-put">PUT</span> /api/persons/:id</span>
+                <span class="api-status">200 OK · Prepared Statement</span>
+              </div>
+              <div class="api-row">
+                <span><span class="method m-del">DEL</span> /api/persons/:id</span>
+                <span class="api-status">204 No Content · Verified by E2E Tests</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div>
+              <div class="card-meta">
+                <span class="tag">FULL-STACK WEB</span>
+                <a class="card-ext" href="https://github.com/Dragonboii07/Orges-Gurakuqi-Javascript" target="_blank" rel="noreferrer">github.com/Dragonboii07/Orges-Gurakuqi-Javascript ↗</a>
+              </div>
+              <h3>Persons Management Web App</h3>
+              <p>
+                RESTful web application backed by Microsoft SQL Server with strict server-side validation, parameterized queries against SQL injection, and automated end-to-end API testing.
+              </p>
+            </div>
+            <div class="card-footer">
+              <div class="tech-row">
+                <span class="tech">Node.js</span>
+                <span class="tech">Express</span>
+                <span class="tech">SQL Server</span>
+                <span class="tech">JavaScript</span>
+                <span class="tech">REST API</span>
+              </div>
+              <a class="btn" href="https://github.com/Dragonboii07/Orges-Gurakuqi-Javascript" target="_blank" rel="noreferrer">View Repository ↗</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section id="skills">
-      <div class="sec-head">
-        <h2>Skills &amp; Education</h2>
-        <span>FAU Erlangen-Nürnberg</span>
+    <!-- Capabilities & Education -->
+    <section id="capabilities" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 / Background</div>
+          <h2>Capabilities &amp; Education</h2>
+        </div>
       </div>
+
       <div class="two-col">
-        <div class="box">
+        <div class="panel">
           <h3>Technical Stack</h3>
           <div class="skill-group">
             <div class="skill-label">Languages</div>
@@ -300,11 +1142,19 @@
             </div>
           </div>
           <div class="skill-group">
-            <div class="skill-label">AI &amp; Engineering Tools</div>
+            <div class="skill-label">AI, Signal Processing &amp; ML</div>
             <div class="pill-list">
               <span class="skill-pill">PyTorch</span>
               <span class="skill-pill">NumPy / SciPy</span>
               <span class="skill-pill">scikit-learn</span>
+              <span class="skill-pill">Local LLMs / RAG</span>
+              <span class="skill-pill">Faster-Whisper</span>
+              <span class="skill-pill">1D Grad-CAM</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-label">Engineering &amp; Infrastructure</div>
+            <div class="pill-list">
               <span class="skill-pill">FastAPI</span>
               <span class="skill-pill">Docker</span>
               <span class="skill-pill">CMake</span>
@@ -323,7 +1173,7 @@
           </div>
         </div>
 
-        <div class="box">
+        <div class="panel">
           <h3>Education</h3>
           <div class="timeline">
             <div class="tl-item active">
@@ -333,8 +1183,8 @@
             </div>
             <div class="tl-item">
               <div class="tl-date">2024 – 2025</div>
-              <div class="tl-title">Programming Courses</div>
-              <div class="tl-sub">Tirana Center of Technology · C++, Python, HTML/CSS/JavaScript</div>
+              <div class="tl-title">Applied Programming Courses</div>
+              <div class="tl-sub">Tirana Center of Technology · C++, Python, Web Engineering</div>
             </div>
             <div class="tl-item">
               <div class="tl-date">2022 – 2025</div>
@@ -346,16 +1196,18 @@
       </div>
     </section>
 
-    <section id="contact">
-      <div class="contact-box">
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+      <div class="contact-panel">
         <div>
-          <h2>Let's connect.</h2>
+          <h2>Let's build something rigorous.</h2>
           <p>
-            Looking for a Working Student (Werkstudent) or HiWi role in AI, Biomedical Engineering, or Software Engineering in Erlangen/Nürnberg starting April 2027 (up to 20 hrs/week).
+            Looking for a Working Student (Werkstudent) or HiWi position in AI, Biomedical Engineering, or Software Engineering in Erlangen/Nürnberg starting April 2027 (up to 20 hrs/week).
           </p>
         </div>
-        <div class="hero-actions">
-          <a class="btn primary" href="mailto:orgesgurakuqi@gmail.com">orgesgurakuqi@gmail.com</a>
+        <div class="actions">
+          <a class="btn accent" href="mailto:orgesgurakuqi@gmail.com">orgesgurakuqi@gmail.com</a>
+          <button class="btn" type="button" id="copy-email-footer">Copy Address</button>
           <a class="btn" href="https://github.com/Dragonboii07" target="_blank" rel="noreferrer">GitHub ↗</a>
         </div>
       </div>
@@ -363,7 +1215,367 @@
   </main>
 
   <footer>
-    © 2026 Orges Gurakuqi · Built in Erlangen, Germany
+    <span>© 2026 Orges Gurakuqi · Built in Erlangen, Germany</span>
+    <span>HTML5 · Canvas · Zero-Framework</span>
   </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Email copied to clipboard</div>
+
+  <script>
+    (() => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // 1. Live Erlangen Clock
+      const clockEl = document.getElementById("local-clock");
+      function updateClock() {
+        try {
+          const fmt = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Europe/Berlin",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+          });
+          clockEl.textContent = fmt.format(new Date()) + " CET";
+        } catch {
+          clockEl.textContent = "CET";
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 30000);
+
+      // 2. Calm Scroll Reveal & Active Nav Highlight
+      const reveals = document.querySelectorAll(".reveal");
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("visible");
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      reveals.forEach((el) => io.observe(el));
+
+      // 3. Subtle Pointer Glow on Project Cards
+      document.querySelectorAll(".project-card").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // 4. Project Category Filters
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll(".project-card");
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const cat = btn.dataset.filter;
+          cards.forEach((card) => {
+            const match = cat === "all" || card.dataset.category === cat;
+            card.classList.toggle("hidden", !match);
+          });
+        });
+      });
+
+      // 5. Copy Email Toast
+      const toast = document.getElementById("toast");
+      let toastTimer;
+      function copyEmail() {
+        navigator.clipboard?.writeText("orgesgurakuqi@gmail.com").catch(() => {});
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+      }
+      document.getElementById("copy-email-hero").addEventListener("click", copyEmail);
+      document.getElementById("copy-email-footer").addEventListener("click", copyEmail);
+
+      // 6. Interactive Clinical ECG Oscilloscope Canvas
+      const ecgCanvas = document.getElementById("ecg-canvas");
+      const ecgCtx = ecgCanvas.getContext("2d");
+      let ecgMode = "nsr";
+      let ecgPhase = 0;
+
+      const ecgBpmEl = document.getElementById("ecg-bpm");
+      const ecgClassEl = document.getElementById("ecg-class");
+      const ecgCamEl = document.getElementById("ecg-cam");
+
+      document.querySelectorAll("[data-ecg-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-ecg-mode]").forEach((b) => b.classList.remove("active-emerald", "active-amber"));
+          ecgMode = btn.dataset.ecgMode;
+          if (ecgMode === "nsr") {
+            btn.classList.add("active-emerald");
+            ecgBpmEl.textContent = "72 BPM";
+            ecgClassEl.textContent = "N · 98.4%";
+            ecgCamEl.textContent = "QRS FOCUS";
+            [ecgBpmEl, ecgClassEl, ecgCamEl].forEach((el) => el.classList.remove("amber"));
+          } else {
+            btn.classList.add("active-amber");
+            ecgBpmEl.textContent = "88 BPM";
+            ecgClassEl.textContent = "V (PVC) · 94.1%";
+            ecgCamEl.textContent = "WIDE QRS";
+            [ecgBpmEl, ecgClassEl, ecgCamEl].forEach((el) => el.classList.add("amber"));
+          }
+        });
+      });
+
+      function ecgSample(t, isPvcBeat) {
+        // t in [0, 1) representing one cardiac cycle
+        const g = (mu, sigma, amp) => amp * Math.exp(-0.5 * Math.pow((t - mu) / sigma, 2));
+        if (isPvcBeat) {
+          // Wide bizarre premature ventricular complex + discordant T wave
+          return (
+            g(0.32, 0.018, -0.22) +
+            g(0.38, 0.028, 1.15) +
+            g(0.45, 0.024, -0.58) +
+            g(0.62, 0.055, -0.34)
+          );
+        }
+        // Clean Normal Sinus Rhythm (P - Q - R - S - T)
+        return (
+          g(0.18, 0.026, 0.14) +
+          g(0.31, 0.010, -0.14) +
+          g(0.35, 0.012, 1.0) +
+          g(0.385, 0.011, -0.26) +
+          g(0.60, 0.045, 0.28)
+        );
+      }
+
+      function resizeCanvas(canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+          canvas.width = Math.round(rect.width * dpr);
+          canvas.height = Math.round(rect.height * dpr);
+        }
+        return { w: rect.width, h: rect.height, dpr };
+      }
+
+      function drawECG(dt) {
+        const { w, h, dpr } = resizeCanvas(ecgCanvas);
+        if (!w || !h) return;
+        ecgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ecgCtx.clearRect(0, 0, w, h);
+
+        // Subtle clinical millimeter grid
+        ecgCtx.strokeStyle = "rgba(16, 232, 138, 0.055)";
+        ecgCtx.lineWidth = 1;
+        const step = 24;
+        ecgCtx.beginPath();
+        for (let x = 0; x < w; x += step) { ecgCtx.moveTo(x, 0); ecgCtx.lineTo(x, h); }
+        for (let y = 0; y < h; y += step) { ecgCtx.moveTo(0, y); ecgCtx.lineTo(w, y); }
+        ecgCtx.stroke();
+
+        const baseline = h * 0.58;
+        const amp = h * 0.34;
+        const cyclesOnScreen = w > 640 ? 3.2 : 2.1;
+        if (!reducedMotion) ecgPhase += dt * 0.24; // calm clinical sweep
+
+        // Grad-CAM saliency highlight bands under QRS complexes
+        for (let x = 0; x < w; x += 4) {
+          const totalT = (x / w) * cyclesOnScreen + ecgPhase;
+          const beatIdx = Math.floor(totalT);
+          const localT = totalT - beatIdx;
+          const isPvc = ecgMode === "pvc" && beatIdx % 3 === 1;
+          const dist = Math.abs(localT - (isPvc ? 0.39 : 0.35));
+          const spread = isPvc ? 0.085 : 0.045;
+          if (dist < spread) {
+            const alpha = (1 - dist / spread) * (isPvc ? 0.24 : 0.14);
+            ecgCtx.fillStyle = isPvc
+              ? `rgba(245, 165, 36, ${alpha.toFixed(3)})`
+              : `rgba(16, 232, 138, ${alpha.toFixed(3)})`;
+            ecgCtx.fillRect(x, 12, 4, h - 24);
+          }
+        }
+
+        // Main waveform stroke
+        ecgCtx.beginPath();
+        for (let x = 0; x <= w; x += 2) {
+          const totalT = (x / w) * cyclesOnScreen + ecgPhase;
+          const beatIdx = Math.floor(totalT);
+          const localT = totalT - beatIdx;
+          const isPvc = ecgMode === "pvc" && beatIdx % 3 === 1;
+          const y = baseline - ecgSample(localT, isPvc) * amp;
+          if (x === 0) ecgCtx.moveTo(x, y);
+          else ecgCtx.lineTo(x, y);
+        }
+        ecgCtx.strokeStyle = ecgMode === "pvc" ? "#f5a524" : "#10e88a";
+        ecgCtx.lineWidth = 2;
+        ecgCtx.shadowColor = ecgMode === "pvc" ? "rgba(245, 165, 36, 0.45)" : "rgba(16, 232, 138, 0.45)";
+        ecgCtx.shadowBlur = 10;
+        ecgCtx.stroke();
+        ecgCtx.shadowBlur = 0;
+      }
+
+      // 7. Interactive DRACO Fibonacci Particle Sphere Canvas
+      const dracoCanvas = document.getElementById("draco-canvas");
+      const dracoCtx = dracoCanvas.getContext("2d");
+      let dracoMode = "companion";
+      let colorMix = 0; // 0 = amber/crimson, 1 = sapphire/gold
+      let dracoAngle = 0;
+
+      const N_PTS = 240;
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      const spherePts = Array.from({ length: N_PTS }, (_, i) => {
+        const y = 1 - (i / (N_PTS - 1)) * 2;
+        const r = Math.sqrt(1 - y * y);
+        const theta = goldenAngle * i;
+        return { x: Math.cos(theta) * r, y, z: Math.sin(theta) * r };
+      });
+
+      const dracoStatVals = document.querySelectorAll("#draco-stats strong");
+      document.querySelectorAll("[data-draco-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-draco-mode]").forEach((b) => b.classList.remove("active-amber", "active-sapphire"));
+          dracoMode = btn.dataset.dracoMode;
+          btn.classList.add(dracoMode === "companion" ? "active-amber" : "active-sapphire");
+          dracoStatVals.forEach((el) => {
+            el.classList.toggle("amber", dracoMode === "companion");
+            el.classList.toggle("sapphire", dracoMode === "tutor");
+          });
+        });
+      });
+
+      function drawDraco(dt) {
+        const { w, h, dpr } = resizeCanvas(dracoCanvas);
+        if (!w || !h) return;
+        dracoCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        dracoCtx.clearRect(0, 0, w, h);
+
+        const targetMix = dracoMode === "tutor" ? 1 : 0;
+        colorMix += (targetMix - colorMix) * Math.min(1, dt * 4.5);
+        if (!reducedMotion) dracoAngle += dt * 0.28; // calm slow rotation
+
+        const cx = w * 0.5;
+        const cy = h * 0.48;
+        const radius = Math.min(w, h) * 0.34;
+
+        // Ambient core glow
+        const rC = Math.round(245 * (1 - colorMix) + 94 * colorMix);
+        const gC = Math.round(145 * (1 - colorMix) + 160 * colorMix);
+        const bC = Math.round(36 * (1 - colorMix) + 255 * colorMix);
+        const grad = dracoCtx.createRadialGradient(cx, cy, 4, cx, cy, radius * 1.45);
+        grad.addColorStop(0, `rgba(${rC}, ${gC}, ${bC}, 0.20)`);
+        grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+        dracoCtx.fillStyle = grad;
+        dracoCtx.fillRect(0, 0, w, h);
+
+        const cosA = Math.cos(dracoAngle);
+        const sinA = Math.sin(dracoAngle);
+
+        for (let i = 0; i < N_PTS; i++) {
+          const p = spherePts[i];
+          const rx = p.x * cosA - p.z * sinA;
+          const rz = p.x * sinA + p.z * cosA;
+          const depth = (rz + 1.4) / 2.4;
+          const sx = cx + rx * radius;
+          const sy = cy + p.y * radius;
+          const size = 1.0 + depth * 1.5;
+          const alpha = 0.18 + depth * 0.72;
+          dracoCtx.fillStyle = `rgba(${rC}, ${gC}, ${bC}, ${alpha.toFixed(2)})`;
+          dracoCtx.beginPath();
+          dracoCtx.arc(sx, sy, size, 0, Math.PI * 2);
+          dracoCtx.fill();
+        }
+      }
+
+      // 8. Interactive C++17 Chess Mini-Board
+      const chessPositions = [
+        {
+          evalText: "+1.8",
+          bar: "68%",
+          depth: "9 ply",
+          pv: "1. Nf3 d5 2. c4 e6",
+          hl: [45, 62],
+          board: [
+            "♜","♞","♝","♛","♚","♝","♞","♜",
+            "♟","♟","♟","","♟","♟","♟","♟",
+            "","","","","","","","",
+            "","","","♟","","","","",
+            "","","♙","","","","","",
+            "","","","","","♘","","",
+            "♙","♙","","♙","♙","♙","♙","♙",
+            "♖","♘","♗","♕","♔","♗","","♖"
+          ]
+        },
+        {
+          evalText: "+2.4",
+          bar: "74%",
+          depth: "10 ply",
+          pv: "2... e6 3. g3 Nf6 4. Bg2",
+          hl: [35, 26],
+          board: [
+            "♜","♞","♝","♛","♚","♝","","♜",
+            "♟","♟","♟","","","♟","♟","♟",
+            "","","","","♟","♞","","",
+            "","","","♟","","","","",
+            "","","♙","","","","","",
+            "","","","","","♘","♙","",
+            "♙","♙","","♙","♙","♙","","♙",
+            "♖","♘","♗","♕","♔","♗","","♖"
+          ]
+        },
+        {
+          evalText: "+3.1",
+          bar: "81%",
+          depth: "11 ply",
+          pv: "4. Bg2 Be7 5. O-O O-O",
+          hl: [54, 61],
+          board: [
+            "♜","♞","♝","♛","","♜","♚","",
+            "♟","♟","♟","","♝","♟","♟","♟",
+            "","","","","♟","♞","","",
+            "","","","♟","","","","",
+            "","","♙","","","","","",
+            "","","","","","♘","♙","",
+            "♙","♙","","♙","♙","♙","♗","♙",
+            "♖","♘","♗","♕","","♖","♔",""
+          ]
+        }
+      ];
+
+      let chessIdx = 0;
+      const boardEl = document.getElementById("chess-board");
+      const evalEl = document.getElementById("chess-eval");
+      const evalBarEl = document.getElementById("chess-eval-bar");
+      const depthEl = document.getElementById("chess-depth");
+      const pvEl = document.getElementById("chess-pv");
+
+      function renderChess(idx) {
+        const pos = chessPositions[idx];
+        boardEl.innerHTML = "";
+        pos.board.forEach((piece, i) => {
+          const r = Math.floor(i / 8);
+          const c = i % 8;
+          const sq = document.createElement("div");
+          sq.className = "sq " + ((r + c) % 2 === 0 ? "light" : "dark") + (pos.hl.includes(i) ? " hl" : "");
+          sq.textContent = piece;
+          boardEl.appendChild(sq);
+        });
+        evalEl.textContent = pos.evalText;
+        evalBarEl.style.width = pos.bar;
+        depthEl.textContent = pos.depth;
+        pvEl.textContent = pos.pv;
+      }
+      renderChess(0);
+      document.getElementById("chess-step-btn").addEventListener("click", () => {
+        chessIdx = (chessIdx + 1) % chessPositions.length;
+        renderChess(chessIdx);
+      });
+
+      // Single unified calm animation loop
+      let lastTime = performance.now();
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        drawECG(dt);
+        drawDraco(dt);
+        if (!reducedMotion) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
 </body>
 </html>
