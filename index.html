@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orges Gurakuqi — AI & Software Engineering Portfolio</title>
+  <meta name="description" content="B.Sc. Artificial Intelligence student at FAU Erlangen-Nürnberg. C++17, Python, PyTorch, Biomedical AI, and Full-Stack Web Engineering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050506;
+      --surface: #0c0d10;
+      --surface-2: #14151a;
+      --border: rgba(255, 255, 255, 0.085);
+      --border-hover: rgba(255, 255, 255, 0.22);
+      --text: #f4f4f6;
+      --muted: #8a8d98;
+      --accent: #00ff85;
+      --accent-soft: rgba(0, 255, 133, 0.1);
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background:
+        radial-gradient(750px 400px at 15% -5%, rgba(0, 255, 133, 0.06), transparent 60%),
+        radial-gradient(650px 380px at 85% 5%, rgba(255, 255, 255, 0.03), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(5, 5, 6, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1080px; margin: 0 auto; padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-family: var(--mono); font-weight: 600; font-size: 0.92rem; letter-spacing: 0.02em; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; font-size: 0.85rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 64px 24px 96px; display: flex; flex-direction: column; gap: 84px; }
+
+    /* Hero */
+    .hero { display: flex; flex-direction: column; gap: 20px; padding-top: 12px; }
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+      font-family: var(--mono); font-size: 0.75rem; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid rgba(0, 255, 133, 0.25);
+      padding: 6px 12px; border-radius: 999px;
+    }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse 2s infinite ease-in-out;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5.2vw, 3.6rem);
+      font-weight: 800; letter-spacing: -0.03em; line-height: 1.08;
+    }
+    .hero h1 .muted { color: var(--muted); font-weight: 700; }
+    .hero p { max-width: 660px; font-size: 1.04rem; color: #b4b7c2; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 18px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      transition: all 0.18s ease;
+    }
+    .btn:hover { border-color: var(--border-hover); transform: translateY(-2px); background: var(--surface-2); }
+    .btn.primary {
+      background: var(--accent); color: #050506; border-color: var(--accent);
+      box-shadow: 0 0 24px rgba(0, 255, 133, 0.2);
+    }
+    .btn.primary:hover { background: #26ff98; }
+
+    /* Section Header */
+    .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
+    .sec-head span { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+
+    /* Projects Grid */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      transition: all 0.22s ease; position: relative; overflow: hidden;
+    }
+    .card:hover { border-color: var(--border-hover); transform: translateY(-3px); background: #101116; }
+    .card.featured { border-color: rgba(0, 255, 133, 0.24); }
+    .card.featured:hover { border-color: rgba(0, 255, 133, 0.55); box-shadow: 0 12px 36px rgba(0, 255, 133, 0.06); }
+
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-tag {
+      font-family: var(--mono); font-size: 0.7rem; padding: 3px 8px; border-radius: 6px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .card.featured .card-tag { color: var(--accent); border-color: rgba(0, 255, 133, 0.28); background: var(--accent-soft); }
+    .card-link { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); transition: color 0.15s; }
+    .card:hover .card-link { color: var(--text); }
+
+    .card h3 { font-size: 1.15rem; font-weight: 700; margin-top: 10px; letter-spacing: -0.01em; }
+    .card p { font-size: 0.88rem; color: #a7aab6; margin-top: 8px; }
+
+    .highlights { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .highlights li { font-size: 0.82rem; color: #c7cad4; padding-left: 14px; position: relative; }
+    .highlights li::before { content: "›"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+    .tech-row { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .tech {
+      font-family: var(--mono); font-size: 0.7rem; color: #b8bcc8;
+      background: var(--surface-2); padding: 4px 8px; border-radius: 6px;
+    }
+
+    /* Skills & Background */
+    .two-col { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+    @media (max-width: 780px) { .two-col { grid-template-columns: 1fr; } }
+    .box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .box h3 { font-size: 1rem; font-weight: 700; margin-bottom: 14px; }
+    .skill-group { margin-bottom: 14px; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-label { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .skill-pill {
+      font-family: var(--mono); font-size: 0.76rem; color: #e4e4e7;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 7px;
+    }
+
+    .timeline { display: flex; flex-direction: column; gap: 16px; }
+    .tl-item { border-left: 2px solid var(--border); padding-left: 14px; }
+    .tl-item.active { border-left-color: var(--accent); }
+    .tl-date { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+    .tl-title { font-size: 0.92rem; font-weight: 600; margin-top: 2px; }
+    .tl-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    /* Footer / Contact */
+    .contact-box {
+      background: linear-gradient(145deg, rgba(0, 255, 133, 0.06), var(--surface) 55%);
+      border: 1px solid rgba(0, 255, 133, 0.22);
+      border-radius: 18px; padding: 32px 28px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    .contact-box h2 { font-size: 1.4rem; font-weight: 700; }
+    .contact-box p { font-size: 0.9rem; color: #a7aab6; margin-top: 4px; max-width: 520px; }
+
+    footer { text-align: center; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); padding: 24px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a class="logo" href="#">orges<span>.dev</span></a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        Available as Werkstudent from 04/2027 · Erlangen, Germany
+      </div>
+      <h1>
+        Orges Gurakuqi<br />
+        <span class="muted">AI & Systems Engineering.</span>
+      </h1>
+      <p>
+        B.Sc. Artificial Intelligence student at <strong>FAU Erlangen-Nürnberg</strong> (Department AIBE).
+        I build tested, end-to-end software in <strong>C++17, Python, PyTorch, and JavaScript</strong>—from
+        a perft-verified chess engine to clinical ECG deep learning and full-stack web apps.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn" href="https://github.com/Dragonboii07" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a class="btn" href="https://linkedin.com/in/orges-gurakuqi-42b0ab177" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a class="btn" href="mailto:orgesgurakuqi@gmail.com">Email Me</a>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sec-head">
+        <h2>Selected Projects</h2>
+        <span>github.com/Dragonboii07</span>
+      </div>
+      <div class="projects-grid">
+        <a class="card featured" href="https://github.com/Dragonboii07/ecg-arrhythmia-ai" target="_blank" rel="noreferrer">
+          <div>
+            <div class="card-top">
+              <span class="card-tag">BIOMEDICAL AI · FEATURED</span>
+              <span class="card-link">GitHub ↗</span>
+            </div>
+            <h3>ECG Arrhythmia AI & Telemetry Monitor</h3>
+            <p>
+              End-to-end biosignal processing, PyTorch 1D-ResNet arrhythmia classifier, and real-time Grad-CAM clinical oscilloscope dashboard.
+            </p>
+            <ul class="highlights">
+              <li>Pan-Tompkins R-peak detection, Butterworth/notch DSP &amp; time-domain HRV</li>
+              <li>Strict 44-patient MIT-BIH DS1/DS2 split: 91.9% acc &amp; 91.9% PVC recall</li>
+              <li>1D Grad-CAM explainability, FastAPI, Docker &amp; automated pytest CI</li>
+            </ul>
+          </div>
+          <div class="tech-row">
+            <span class="tech">Python</span>
+            <span class="tech">PyTorch</span>
+            <span class="tech">SciPy</span>
+            <span class="tech">FastAPI</span>
+            <span class="tech">Docker</span>
+          </div>
+        </a>
+
+        <a class="card" href="https://github.com/Dragonboii07/Orges-Gurakuqi-Cpp-Chess" target="_blank" rel="noreferrer">
+          <div>
+            <div class="card-top">
+              <span class="card-tag">SYSTEMS &amp; SEARCH</span>
+              <span class="card-link">GitHub ↗</span>
+            </div>
+            <h3>C++17 Chess Engine</h3>
+            <p>
+              From-scratch chess engine implementing full rules, fast legal move generation, and adversarial game-tree search.
+            </p>
+            <ul class="highlights">
+              <li>Move generation verified by perft tests across ~15 million positions</li>
+              <li>Alpha-beta pruning with iterative deepening &amp; quiescence search</li>
+              <li>Clean CMake build pipeline and automated test suite</li>
+            </ul>
+          </div>
+          <div class="tech-row">
+            <span class="tech">C++17</span>
+            <span class="tech">CMake</span>
+            <span class="tech">Algorithms</span>
+            <span class="tech">Perft</span>
+          </div>
+        </a>
+
+        <a class="card" href="https://github.com/Dragonboii07/Orges-Gurakuqi-Javascript" target="_blank" rel="noreferrer">
+          <div>
+            <div class="card-top">
+              <span class="card-tag">FULL-STACK WEB</span>
+              <span class="card-link">GitHub ↗</span>
+            </div>
+            <h3>Persons Management Web App</h3>
+            <p>
+              RESTful web application backed by SQL Server with strict server-side validation and automated API testing.
+            </p>
+            <ul class="highlights">
+              <li>Parameterized SQL queries preventing injection vulnerabilities</li>
+              <li>Clean REST API architecture with Bootstrap frontend</li>
+              <li>End-to-end automated API test coverage</li>
+            </ul>
+          </div>
+          <div class="tech-row">
+            <span class="tech">Node.js</span>
+            <span class="tech">Express</span>
+            <span class="tech">SQL Server</span>
+            <span class="tech">JavaScript</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="sec-head">
+        <h2>Skills &amp; Education</h2>
+        <span>FAU Erlangen-Nürnberg</span>
+      </div>
+      <div class="two-col">
+        <div class="box">
+          <h3>Technical Stack</h3>
+          <div class="skill-group">
+            <div class="skill-label">Languages</div>
+            <div class="pill-list">
+              <span class="skill-pill">C++17</span>
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">JavaScript</span>
+              <span class="skill-pill">SQL</span>
+              <span class="skill-pill">HTML / CSS</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-label">AI &amp; Engineering Tools</div>
+            <div class="pill-list">
+              <span class="skill-pill">PyTorch</span>
+              <span class="skill-pill">NumPy / SciPy</span>
+              <span class="skill-pill">scikit-learn</span>
+              <span class="skill-pill">FastAPI</span>
+              <span class="skill-pill">Docker</span>
+              <span class="skill-pill">CMake</span>
+              <span class="skill-pill">Node.js / Express</span>
+              <span class="skill-pill">Git / GitHub Actions</span>
+              <span class="skill-pill">pytest</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-label">Spoken Languages</div>
+            <div class="pill-list">
+              <span class="skill-pill">Albanian (Native)</span>
+              <span class="skill-pill">English C1 (IELTS 7.5)</span>
+              <span class="skill-pill">German B2 (DSD II)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>Education</h3>
+          <div class="timeline">
+            <div class="tl-item active">
+              <div class="tl-date">09/2025 – Present</div>
+              <div class="tl-title">B.Sc. Artificial Intelligence</div>
+              <div class="tl-sub">Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU · Dept. AIBE)</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">2024 – 2025</div>
+              <div class="tl-title">Programming Courses</div>
+              <div class="tl-sub">Tirana Center of Technology · C++, Python, HTML/CSS/JavaScript</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">2022 – 2025</div>
+              <div class="tl-title">German Language Diploma (DSD II)</div>
+              <div class="tl-sub">German-Albanian School (DAS) Tirana</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-box">
+        <div>
+          <h2>Let's connect.</h2>
+          <p>
+            Looking for a Working Student (Werkstudent) or HiWi role in AI, Biomedical Engineering, or Software Engineering in Erlangen/Nürnberg starting April 2027 (up to 20 hrs/week).
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="mailto:orgesgurakuqi@gmail.com">orgesgurakuqi@gmail.com</a>
+          <a class="btn" href="https://github.com/Dragonboii07" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Orges Gurakuqi · Built in Erlangen, Germany
+  </footer>
+</body>
+</html>
