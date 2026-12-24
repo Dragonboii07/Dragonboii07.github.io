@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orges Gurakuqi</title>
-  <meta name="description" content="Orges Gurakuqi — AI student at FAU Erlangen-Nürnberg building machine learning, C++, and web projects." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0b0a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23eb9447' font-family='sans-serif' font-weight='700' font-size='16'%3EO%3C/text%3E%3C/svg%3E" />
+  <title>Orges Gurakuqi — AI, Systems &amp; Software</title>
+  <meta name="description" content="Orges Gurakuqi — B.Sc. Artificial Intelligence student at FAU Erlangen-Nürnberg building AI tools, C++ systems, and exploring robotics & mechatronics." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a09'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f08c42' font-family='sans-serif' font-weight='700' font-size='16'%3EO%3C/text%3E%3C/svg%3E" />
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -15,21 +14,22 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Thin reading progress bar at the very top -->
-  <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
+  <!-- Scroll progress hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Soft ambient particle canvas behind everything -->
-  <canvas class="bg-canvas" id="bgCanvas" aria-hidden="true"></canvas>
+  <!-- Magnetic vector-field canvas (reacts smoothly to cursor) -->
+  <canvas class="field-canvas" id="fieldCanvas" aria-hidden="true"></canvas>
 
-  <!-- Custom smooth cursor (desktop only) -->
+  <!-- Smooth cursor ring (desktop only) -->
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
-  <!-- Navigation -->
-  <header class="site-header">
-    <div class="wrap nav-row">
-      <a class="wordmark" href="#top">Orges Gurakuqi</a>
-      <nav class="nav-links" aria-label="Main navigation">
+  <!-- Top Navigation -->
+  <header class="header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">Orges Gurakuqi</a>
+      <nav class="nav" aria-label="Primary">
         <a href="#work">Work</a>
+        <a href="#direction">Direction</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -38,237 +38,291 @@
 
   <main id="top">
     <!-- Hero -->
-    <section class="hero wrap">
-      <p class="eyebrow reveal">FAU Erlangen-Nürnberg · B.Sc. Artificial Intelligence</p>
+    <section class="hero container">
+      <div class="hero-kicker mask-reveal">
+        <span>FAU Erlangen-Nürnberg · B.Sc. Artificial Intelligence</span>
+      </div>
 
-      <h1 class="hero-title reveal">
-        Hey, I'm Orges.<br />
-        I build <span class="highlight">AI tools</span>, <span class="highlight-soft">C++ systems</span>, and clean web apps.
+      <h1 class="hero-headline">
+        <span class="line-mask"><span class="line-inner">Orges Gurakuqi.</span></span>
+        <span class="line-mask"><span class="line-inner">Building <em class="accent">AI tools</em>, <em class="mint">C++</em>,</span></span>
+        <span class="line-mask"><span class="line-inner">&amp; digging into robotics.</span></span>
       </h1>
 
-      <p class="hero-sub reveal">
-        Studying Artificial Intelligence in Erlangen and looking for a Werkstudent or HiWi role starting April 2027.
-        Mostly working in Python, PyTorch, C++17, and JavaScript — learning by building real things from scratch.
+      <p class="hero-copy fade-up">
+        I'm an AI undergrad in Erlangen learning by shipping real projects — from deep learning on ECG heartbeats and a local voice assistant to a C++17 chess engine. Next up on my list: getting my hands dirty with <strong>robotics &amp; mechatronics</strong>.
       </p>
 
-      <div class="hero-cta reveal">
-        <a class="btn btn-primary magnetic" href="#work">See what I'm building</a>
-        <a class="btn btn-ghost magnetic" href="https://github.com/Dragonboii07" target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a class="btn btn-ghost magnetic" href="https://linkedin.com/in/orges-gurakuqi-42b0ab177" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        <button class="btn btn-ghost magnetic" type="button" id="copyEmailBtn">orgesgurakuqi@gmail.com</button>
+      <div class="hero-actions fade-up">
+        <a class="btn btn-solid magnetic" href="#work">Explore Projects ↓</a>
+        <a class="btn btn-outline magnetic" href="https://github.com/Dragonboii07" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a class="btn btn-outline magnetic" href="https://linkedin.com/in/orges-gurakuqi-42b0ab177" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <button class="btn btn-outline magnetic" type="button" id="copyEmailHero">orgesgurakuqi@gmail.com</button>
+      </div>
+
+      <div class="now-bar fade-up">
+        <div class="now-item">
+          <span class="now-label">Building now</span>
+          <span class="now-val">DRACO (local voice &amp; vision AI)</span>
+        </div>
+        <div class="now-item">
+          <span class="now-label">Exploring next</span>
+          <span class="now-val">Robotics &amp; Mechatronics</span>
+        </div>
+        <div class="now-item">
+          <span class="now-label">Availability</span>
+          <span class="now-val">Werkstudent / HiWi · April 2027</span>
+        </div>
       </div>
     </section>
 
-    <!-- Work / Projects -->
-    <section class="section wrap" id="work">
-      <div class="section-header reveal">
+    <!-- Work / Editorial Project Showcase -->
+    <section class="section container" id="work">
+      <div class="section-head fade-up">
         <div>
-          <h2>Projects</h2>
-          <p class="section-sub">A mix of finished repos and things I'm actively hacking on.</p>
+          <h2>Selected Work</h2>
+          <p class="section-desc">Interactive previews — move your mouse over them or click the controls.</p>
         </div>
-        <div class="skill-hint">Tip: click a skill below to filter matching projects</div>
+        <div class="filter-row" id="filterRow" role="group" aria-label="Filter projects by stack">
+          <button class="filter-pill active" type="button" data-filter="all">All</button>
+          <button class="filter-pill" type="button" data-filter="python">Python</button>
+          <button class="filter-pill" type="button" data-filter="pytorch">PyTorch</button>
+          <button class="filter-pill" type="button" data-filter="cpp">C++17</button>
+          <button class="filter-pill" type="button" data-filter="js">JavaScript</button>
+        </div>
       </div>
 
-      <!-- Interactive Skill Filter Strip -->
-      <div class="skill-bar reveal" id="skillBar" role="group" aria-label="Filter projects by technology">
-        <button class="chip active" type="button" data-skill="all">All</button>
-        <button class="chip" type="button" data-skill="python">Python</button>
-        <button class="chip" type="button" data-skill="pytorch">PyTorch</button>
-        <button class="chip" type="button" data-skill="cpp">C++17</button>
-        <button class="chip" type="button" data-skill="fastapi">FastAPI</button>
-        <button class="chip" type="button" data-skill="js">JavaScript</button>
-        <button class="chip" type="button" data-skill="sql">SQL</button>
-      </div>
-
-      <div class="projects-list">
-        <!-- 1. ECG Arrhythmia AI -->
-        <article class="project-card tilt-card reveal" data-skills="python pytorch fastapi">
-          <div class="card-visual visual-ecg" aria-hidden="true">
-            <svg class="ecg-svg" viewBox="0 0 600 110" preserveAspectRatio="none">
-              <path class="ecg-line" d="M0,64 L75,64 L88,54 L100,64 L118,64 L126,74 L138,16 L150,86 L160,64 L182,64 L198,46 L216,64 L310,64 L323,54 L335,64 L353,64 L361,74 L373,16 L385,86 L395,64 L417,64 L433,46 L451,64 L600,64" />
-            </svg>
-            <span class="visual-caption">1D-ResNet · MIT-BIH · 91.9% acc</span>
-          </div>
-
-          <div class="card-content">
-            <div class="card-top">
-              <span class="badge badge-done">Completed</span>
-              <a class="ext-link" href="https://github.com/Dragonboii07/ecg-arrhythmia-ai" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <div class="showcase-stack">
+        <!-- Project 01: ECG Arrhythmia AI -->
+        <article class="showcase-row fade-up" data-stack="python pytorch">
+          <div class="showcase-info">
+            <div class="row-meta">
+              <span class="row-num">01</span>
+              <span class="status status-done">Completed</span>
+              <a class="repo-link" href="https://github.com/Dragonboii07/ecg-arrhythmia-ai" target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
             <h3>ECG Arrhythmia AI</h3>
             <p>
-              Takes raw ECG heartbeat recordings, filters out noise with signal processing, and uses a PyTorch 1D-ResNet to classify arrhythmias (like PVCs). Includes a live FastAPI dashboard with Grad-CAM highlighting which part of the heartbeat triggered the model.
+              Cleans noisy ECG signals with SciPy filters, detects heartbeats with Pan-Tompkins, and runs a <strong>PyTorch 1D-ResNet</strong> to classify arrhythmias like PVCs across 44 unseen MIT-BIH patients (91.9% accuracy). Grad-CAM highlights the exact part of the beat the network focused on.
             </p>
-            <div class="card-tags">
-              <span>Python</span>
-              <span>PyTorch</span>
-              <span>SciPy</span>
-              <span>FastAPI</span>
-              <span>Docker</span>
+            <div class="tech-list">
+              <span>Python</span><span>PyTorch</span><span>SciPy</span><span>FastAPI</span><span>Docker</span>
+            </div>
+          </div>
+
+          <div class="showcase-stage stage-ecg">
+            <div class="stage-bar">
+              <span>Interactive ECG · hover to inspect</span>
+              <div class="stage-toggle">
+                <button class="mini-btn active" type="button" data-ecg="nsr">Normal</button>
+                <button class="mini-btn" type="button" data-ecg="pvc">PVC</button>
+              </div>
+            </div>
+            <div class="stage-canvas-box">
+              <canvas id="ecgCanvas"></canvas>
+              <div class="stage-readout" id="ecgReadout">72 BPM · Normal Sinus</div>
             </div>
           </div>
         </article>
 
-        <!-- 2. DRACO -->
-        <article class="project-card tilt-card reveal" data-skills="python fastapi js">
-          <div class="card-visual visual-draco" aria-hidden="true">
-            <div class="draco-orb">
-              <div class="orb-ring ring-1"></div>
-              <div class="orb-ring ring-2"></div>
-              <div class="orb-core"></div>
+        <!-- Project 02: DRACO -->
+        <article class="showcase-row fade-up" data-stack="python js">
+          <div class="showcase-info">
+            <div class="row-meta">
+              <span class="row-num">02</span>
+              <span class="status status-wip">In Progress</span>
+              <span class="repo-link muted">Publishing soon</span>
             </div>
-            <span class="visual-caption">Qwen 3.5 9B · Whisper · 118 FAU PDFs</span>
-          </div>
-
-          <div class="card-content">
-            <div class="card-top">
-              <span class="badge badge-wip">In Progress</span>
-              <span class="ext-link muted-link">Repo coming soon</span>
-            </div>
-            <h3>DRACO — Local Voice &amp; Study Assistant</h3>
+            <h3>DRACO — Local Voice &amp; Study AI</h3>
             <p>
-              My personal desktop AI running 100% locally on an RTX 4060. It listens via Faster-Whisper, sees my screen when needed, searches across 118+ of my FAU lecture PDFs with page citations, and replies out loud in ~1 second.
+              A fully local Windows desktop assistant running on an RTX 4060. Uses Faster-Whisper for voice, Ollama Qwen 3.5 9B for fast ~1s responses, screen vision when needed, and searches across 118+ of my FAU lecture PDFs with page citations.
             </p>
-            <div class="card-tags">
-              <span>Python</span>
-              <span>Ollama</span>
-              <span>Faster-Whisper</span>
-              <span>FastAPI</span>
-              <span>WebSockets</span>
+            <div class="tech-list">
+              <span>Python</span><span>Ollama</span><span>Faster-Whisper</span><span>FastAPI</span><span>WebSockets</span>
+            </div>
+          </div>
+
+          <div class="showcase-stage stage-draco">
+            <div class="stage-bar">
+              <span>3D Particle Core · move cursor to tilt</span>
+              <div class="stage-toggle">
+                <button class="mini-btn active" type="button" data-draco="companion">Companion</button>
+                <button class="mini-btn" type="button" data-draco="tutor">Tutor</button>
+              </div>
+            </div>
+            <div class="stage-canvas-box">
+              <canvas id="dracoCanvas"></canvas>
+              <div class="stage-readout" id="dracoReadout">Qwen 3.5 9B · Companion</div>
             </div>
           </div>
         </article>
 
-        <!-- 3. C++17 Chess Engine -->
-        <article class="project-card tilt-card reveal" data-skills="cpp">
-          <div class="card-visual visual-chess" aria-hidden="true">
-            <div class="chess-pieces">
-              <span>♜</span><span>♞</span><span>♝</span><span>♛</span><span>♚</span>
-            </div>
-            <span class="visual-caption">Perft ~15M nodes · Alpha-Beta</span>
-          </div>
-
-          <div class="card-content">
-            <div class="card-top">
-              <span class="badge badge-wip">In Progress</span>
-              <a class="ext-link" href="https://github.com/Dragonboii07/Orges-Gurakuqi-Cpp-Chess" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <!-- Project 03: C++17 Chess Engine -->
+        <article class="showcase-row fade-up" data-stack="cpp">
+          <div class="showcase-info">
+            <div class="row-meta">
+              <span class="row-num">03</span>
+              <span class="status status-wip">In Progress</span>
+              <a class="repo-link" href="https://github.com/Dragonboii07/Orges-Gurakuqi-Cpp-Chess" target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
             <h3>C++17 Chess Engine</h3>
             <p>
-              Writing a chess engine from scratch to get better at low-level C++ and search algorithms. Legal move generation is verified with perft across ~15 million positions; currently refining alpha-beta pruning, quiescence search, and evaluation.
+              Building a chess engine from scratch to sharpen my C++ and search-algorithm skills. Legal move generation is verified with perft across ~15 million positions; currently working on alpha-beta pruning, quiescence search, and position evaluation.
             </p>
-            <div class="card-tags">
-              <span>C++17</span>
-              <span>CMake</span>
-              <span>Alpha-Beta</span>
-              <span>Perft</span>
+            <div class="tech-list">
+              <span>C++17</span><span>CMake</span><span>Alpha-Beta</span><span>Perft</span>
+            </div>
+          </div>
+
+          <div class="showcase-stage stage-chess">
+            <div class="stage-bar">
+              <span>Search Preview</span>
+              <button class="mini-btn active" type="button" id="chessNextBtn">Next Move →</button>
+            </div>
+            <div class="chess-wrap">
+              <div class="mini-board" id="miniBoard"></div>
+              <div class="chess-stats">
+                <div class="chess-eval" id="chessEval">+1.4</div>
+                <div class="chess-move" id="chessMove">1. Nf3 d5 2. c4</div>
+                <div class="chess-meta">Perft ~15M verified</div>
+              </div>
             </div>
           </div>
         </article>
 
-        <!-- 4. Persons Management Web App -->
-        <article class="project-card tilt-card reveal" data-skills="js sql">
-          <div class="card-visual visual-web" aria-hidden="true">
-            <div class="code-snippet">
-              <span><b class="c-get">GET</b> /api/persons</span>
-              <span><b class="c-post">POST</b> /api/persons</span>
-              <span><b class="c-put">PUT</b> /api/persons/:id</span>
-            </div>
-            <span class="visual-caption">Express · SQL Server · E2E Tests</span>
-          </div>
-
-          <div class="card-content">
-            <div class="card-top">
-              <span class="badge badge-done">Completed</span>
-              <a class="ext-link" href="https://github.com/Dragonboii07/Orges-Gurakuqi-Javascript" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <!-- Project 04: Persons Management Web App -->
+        <article class="showcase-row fade-up" data-stack="js">
+          <div class="showcase-info">
+            <div class="row-meta">
+              <span class="row-num">04</span>
+              <span class="status status-done">Completed</span>
+              <a class="repo-link" href="https://github.com/Dragonboii07/Orges-Gurakuqi-Javascript" target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
             <h3>Persons Management Web App</h3>
             <p>
-              A straightforward REST API and web interface backed by Microsoft SQL Server. Built with parameterized queries to prevent SQL injection, server-side validation, and automated API tests.
+              Full-stack REST API and web app backed by Microsoft SQL Server. Built with parameterized SQL queries to prevent injection, strict server-side validation, and automated end-to-end API tests.
             </p>
-            <div class="card-tags">
-              <span>Node.js</span>
-              <span>Express</span>
-              <span>SQL Server</span>
-              <span>JavaScript</span>
+            <div class="tech-list">
+              <span>Node.js</span><span>Express</span><span>SQL Server</span><span>JavaScript</span>
             </div>
           </div>
+
+          <div class="showcase-stage stage-api">
+            <div class="stage-bar">
+              <span>REST Endpoints · click to preview</span>
+              <div class="stage-toggle">
+                <button class="mini-btn active" type="button" data-api="get">GET</button>
+                <button class="mini-btn" type="button" data-api="post">POST</button>
+                <button class="mini-btn" type="button" data-api="put">PUT</button>
+              </div>
+            </div>
+            <pre class="api-console" id="apiConsole"></pre>
+          </div>
         </article>
+      </div>
+    </section>
+
+    <!-- What I'm Into / Direction -->
+    <section class="section container" id="direction">
+      <div class="section-head fade-up">
+        <div>
+          <h2>What I'm Into &amp; Exploring Next</h2>
+          <p class="section-desc">Where my curiosity is pulling me right now.</p>
+        </div>
+      </div>
+
+      <div class="direction-grid">
+        <div class="dir-card fade-up">
+          <span class="dir-index">01</span>
+          <h3>Applied AI &amp; Biosignals</h3>
+          <p>Training models that solve concrete problems — like classifying ECG rhythms or running fast local multimodal assistants on consumer GPUs.</p>
+        </div>
+        <div class="dir-card fade-up">
+          <span class="dir-index">02</span>
+          <h3>Systems &amp; Performance</h3>
+          <p>Writing C++17 from scratch, understanding memory, search trees, and building software without hiding behind ten layers of abstraction.</p>
+        </div>
+        <div class="dir-card dir-highlight fade-up">
+          <span class="dir-index">03 · NEXT</span>
+          <h3>Robotics &amp; Mechatronics</h3>
+          <p>Still early here, but I want to bridge AI software with physical hardware — simulation, control loops, sensors, and embedded systems after DRACO.</p>
+        </div>
       </div>
     </section>
 
     <!-- About & Education -->
-    <section class="section wrap" id="about">
-      <div class="section-header reveal">
+    <section class="section container" id="about">
+      <div class="section-head fade-up">
         <div>
           <h2>About &amp; Background</h2>
-          <p class="section-sub">Where I'm studying and what I work with day to day.</p>
         </div>
       </div>
 
-      <div class="about-grid">
-        <div class="about-card reveal">
+      <div class="about-split">
+        <div class="about-box fade-up">
           <h3>Education</h3>
-          <ul class="edu-list">
-            <li>
-              <div class="edu-year">2025 – Present</div>
-              <div class="edu-title">B.Sc. Artificial Intelligence</div>
-              <div class="edu-place">FAU Erlangen-Nürnberg (Dept. AIBE)</div>
+          <ul class="timeline">
+            <li class="current">
+              <span class="t-date">09/2025 – Present</span>
+              <h4>B.Sc. Artificial Intelligence</h4>
+              <p>FAU Erlangen-Nürnberg (Dept. AIBE)</p>
             </li>
             <li>
-              <div class="edu-year">2024 – 2025</div>
-              <div class="edu-title">Programming Courses</div>
-              <div class="edu-place">Tirana Center of Technology · C++, Python, Web</div>
+              <span class="t-date">2024 – 2025</span>
+              <h4>Programming Courses</h4>
+              <p>Tirana Center of Technology · C++, Python, Web</p>
             </li>
             <li>
-              <div class="edu-year">2022 – 2025</div>
-              <div class="edu-title">German Language Diploma (DSD II)</div>
-              <div class="edu-place">German-Albanian School (DAS) Tirana</div>
+              <span class="t-date">2022 – 2025</span>
+              <h4>German Language Diploma (DSD II)</h4>
+              <p>German-Albanian School (DAS) Tirana</p>
             </li>
           </ul>
         </div>
 
-        <div class="about-card reveal">
-          <h3>Toolbox &amp; Languages</h3>
-          <div class="stack-group">
-            <div class="stack-label">Code</div>
-            <p>C++17, Python, JavaScript, SQL, HTML/CSS</p>
-          </div>
-          <div class="stack-group">
-            <div class="stack-label">AI &amp; Libraries</div>
-            <p>PyTorch, NumPy, SciPy, scikit-learn, Ollama, Faster-Whisper</p>
-          </div>
-          <div class="stack-group">
-            <div class="stack-label">Tools</div>
-            <p>FastAPI, Docker, CMake, Node.js, Git, GitHub Actions, pytest</p>
-          </div>
-          <div class="stack-group">
-            <div class="stack-label">Spoken</div>
-            <p>Albanian (Native) · English C1 (IELTS 7.5) · German B2 (DSD II)</p>
+        <div class="about-box fade-up">
+          <h3>Stack &amp; Languages</h3>
+          <div class="kv-list">
+            <div class="kv">
+              <span>Languages</span>
+              <p>Python, C++17, JavaScript, SQL, HTML/CSS</p>
+            </div>
+            <div class="kv">
+              <span>AI &amp; Data</span>
+              <p>PyTorch, NumPy, SciPy, scikit-learn, Ollama, Faster-Whisper</p>
+            </div>
+            <div class="kv">
+              <span>Tools</span>
+              <p>FastAPI, Docker, CMake, Node.js, Git, GitHub Actions, pytest</p>
+            </div>
+            <div class="kv">
+              <span>Spoken</span>
+              <p>Albanian (Native) · English C1 (IELTS 7.5) · German B2 (DSD II)</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Contact -->
-    <section class="section wrap" id="contact">
-      <div class="contact-card reveal">
+    <section class="section container" id="contact">
+      <div class="contact-banner fade-up">
         <div>
-          <h2>Want to work together?</h2>
+          <h2>Let's talk.</h2>
           <p>
-            I'm looking for a Werkstudent or HiWi spot in AI, Biomedical Tech, or Software Engineering around Erlangen/Nürnberg starting April 2027. Drop me an email anytime.
+            Looking for a Werkstudent or HiWi role in AI, Robotics/Mechatronics, Biomedical Tech, or Software Engineering in Erlangen/Nürnberg starting April 2027.
           </p>
         </div>
-        <div class="contact-actions">
-          <a class="btn btn-primary magnetic" href="mailto:orgesgurakuqi@gmail.com">Send an email</a>
-          <button class="btn btn-ghost magnetic" type="button" id="copyEmailBtn2">Copy address</button>
+        <div class="contact-btns">
+          <a class="btn btn-solid magnetic" href="mailto:orgesgurakuqi@gmail.com">Email me</a>
+          <button class="btn btn-outline magnetic" type="button" id="copyEmailFooter">Copy email</button>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer wrap">
-    <span>© 2026 Orges Gurakuqi</span>
+  <footer class="footer container">
+    <span>© 2026 Orges Gurakuqi · Erlangen</span>
     <div class="footer-links">
       <a href="https://github.com/Dragonboii07" target="_blank" rel="noreferrer">GitHub</a>
       <a href="https://linkedin.com/in/orges-gurakuqi-42b0ab177" target="_blank" rel="noreferrer">LinkedIn</a>
